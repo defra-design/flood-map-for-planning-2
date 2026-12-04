@@ -92,7 +92,7 @@ router.get('/view-product-1', (req, res, next) => {
   res.redirect('/v3-9-0-0/' + page)
 })
 
-router.get('/assets/*', (req, res) => {
+router.get('/assets/*splat', (req, res) => {
   const newPath = req.originalUrl.replace('/assets', '/public')
   res.redirect(newPath)
 })
