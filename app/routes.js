@@ -114,20 +114,31 @@ router.use((req, res, next) => {
   next()
 })
 
+// Errors are caught so a missing/invalid key returns a 500 instead of crashing the server
 router.get('/esri-token', async (req, res, next) => {
-  const response = await authESRI({
-    clientId: process.env.ESRI_CLIENT_ID,
-    clientSecret: process.env.ESRI_CLIENT_SECRET
-  })
-  res.json({ token: response })
+  try {
+    const response = await authESRI({
+      clientId: process.env.ESRI_CLIENT_ID,
+      clientSecret: process.env.ESRI_CLIENT_SECRET
+    })
+    res.json({ token: response })
+  } catch (err) {
+    console.error('ESRI token request failed (check ESRI_CLIENT_ID / ESRI_CLIENT_SECRET in .env):', err.message)
+    res.status(500).json({ error: 'ESRI token request failed' })
+  }
 })
 
 router.get('/os-token', async (req, res, next) => {
-  const response = await authOS({
-    clientId: process.env.OS_CLIENT_ID,
-    clientSecret: process.env.OS_CLIENT_SECRET
-  })
-  res.send(response)
+  try {
+    const response = await authOS({
+      clientId: process.env.OS_CLIENT_ID,
+      clientSecret: process.env.OS_CLIENT_SECRET
+    })
+    res.send(response)
+  } catch (err) {
+    console.error('OS token request failed (check OS_CLIENT_ID / OS_CLIENT_SECRET in .env):', err.message)
+    res.status(500).json({ error: 'OS token request failed' })
+  }
 })
 
 router.get([

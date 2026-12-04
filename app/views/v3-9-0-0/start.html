@@ -1,7 +1,9 @@
 {% extends "layouts/main.html" %}
 
+{% set bodyClasses = "app-header-aligned" %}
+
 {% block pageTitle %}
-  Get flood warnings prototypes
+  Get flood risk information for a planning application in England - GOV.UK
 {% endblock %}
 
 
@@ -11,113 +13,97 @@
 {% endblock %}
 
 {% block beforeContent %}
-  
+  {{ govukBreadcrumbs({
+    items: [
+      {
+        text: "Home",
+        href: "https://www.gov.uk/"
+      },
+      {
+        text: "Housing and local services",
+        href: "https://www.gov.uk/browse/housing-local-services"
+      },
+      {
+        text: "Planning permission and building regulations",
+        href: "https://www.gov.uk/browse/housing-local-services/planning-permission-regulations-information"
+      }
+    ]
+  }) }}
 {% endblock %}
 
 {% block content %}
-{{ dump }}
   <div class="govuk-grid-row">
 
     <div class="govuk-grid-column-two-thirds">
 
       <h1 class="govuk-heading-xl">
-        Get flood risk information for planning in England
+        Get flood risk information for a planning application in England
       </h1>
-      
-      <p>
-        Use this service to get flood risk information for planning applications (also known as planning permission).
-      <p>
-      </br>
-      <p>
-        You can use this service to:
-      </p>
-    </br>
+
+      <p class="govuk-body">You can use this service to:</p>
+
       <ul class="govuk-list govuk-list--bullet">
-        <li>
-          find out if you need a flood risk assessment as part of a planning application
-        </li>
-        <li>
-          download a printable flood map for planning
-        </li>
-        <li>
-          order detailed flood risk data 
-        </li>
+        <li>check which flood zone a location is in</li>
+        <li>view, download and print a flood map for planning</li>
+        <li>find out if you need a flood risk assessment as part of a planning application</li>
+        <li>request detailed flood risk information from the Environment Agency</li>
       </ul>
 
-      <p class="govuk-body">
-        <a href="how-to-use-flood-map-for-planning-data">Find out more about flood map for planning data and how it should be used</a> 
-      </p>
+      <div class="govuk-inset-text">
+        Check the
+        <a href="https://map.sepa.org.uk/floodmaps" class="govuk-link">flood risk in Scotland</a>,
+        <a href="https://naturalresources.wales/splash?orig=%2fflooding%2fcheck-your-flood-risk-by-postcode%2f&lang=cy" class="govuk-link">flood risk in Wales</a> or
+        <a href="https://www.nidirect.gov.uk/articles/check-risk-flooding-your-area" class="govuk-link">flood risk in Northern Ireland</a>.
+      </div>
 
-        <div class="govuk-inset-text">
-      <p>The material displayed in this service, including maps and risk data, is provided without any guarantees, conditions or warranties as to its accuracy. See our <a href="https://flood-map-for-planning.service.gov.uk/terms-and-conditions">terms and conditions</a> for more information.</p>
-        </div>
+      <h2 class="govuk-heading-m">Check flood map online</h2>
+
+      <p class="govuk-body">Use this service to view areas with a flooding risk in your area.</p>
 
       <a
-            href="options-radio"
-            role="button"
-            draggable="false"
-            class="govuk-button govuk-!-margin-top-2 govuk-!-margin-bottom-8 govuk-button--start"
-            data-module="govuk-button">
-            Start now
-            <svg
-              class="govuk-button__start-icon"
-              xmlns="http://www.w3.org/2000/svg"
-              width="17.5"
-              height="19"
-              viewBox="0 0 33 40"
-              role="presentation"
-              focusable="false">
-              <path fill="currentColor" d="M0 0h13l20 20-20 20H0l20-20z"></path>
-            </svg>
-          </a>
+        href="options-radio"
+        role="button"
+        draggable="false"
+        class="govuk-button govuk-!-margin-top-2 govuk-!-margin-bottom-8 govuk-button--start"
+        data-module="govuk-button">
+        Start now
+        <svg
+          class="govuk-button__start-icon"
+          xmlns="http://www.w3.org/2000/svg"
+          width="17.5"
+          height="19"
+          viewBox="0 0 33 40"
+          aria-hidden="true"
+          focusable="false">
+          <path fill="currentColor" d="M0 0h13l20 20-20 20H0l20-20z"></path>
+        </svg>
+      </a>
 
-      <p>
-        There are different services to get information on the <a href="http://www.sepa.org.uk/environment/water/flooding">flood risk in Scotland</a>, <a href="https://naturalresources.wales/">flood risk in Wales</a>, or <a href="https://www.nidirect.gov.uk/articles/check-the-risk-of-flooding-in-your-area">flood risk in Northern Ireland</a>.
-      </p>
-    </br>
+      <h2 class="govuk-heading-m">Get help to find out about a flood risk in your area</h2>
 
-      <h2 class="govuk-heading-m">
-        Flood risk assessments
-      </h2> 
+      <p class="govuk-body">For help getting flood risk information, contact the Environment Agency.</p>
 
-      <p>
-        You'll usually need a flood risk consultant to carry out a flood risk assessment. If it’s for a
-        simple, low risk development like a house extension you may be able to do it yourself.
+      <p class="govuk-body">
+        Environment Agency<br>
+        Telephone: 03708 506 506<br>
+        Monday to Friday, 8am to 6pm<br>
+        <a href="https://www.gov.uk/call-charges" class="govuk-link">Find out about call charges</a>
       </p>
-    </br>
-      <p>
-        <a
-          href="https://www.gov.uk/guidance/flood-risk-assessment-for-planning-applications#when-you-need-a-flood-risk-assessment"
-          data-journey-click="Home-Page:External-Link:Find-Out-More-About-FRA-for-Planning">
-          Find out more about flood risk assessments for planning permission</a>.
-      </p>
-</br>
 
-      <p>
-        If you're unsure
-        <a
-          data-journey-click="Home-Page:External-Link:FRA-for-Planning-Contact"
-          href="https://www.gov.uk/guidance/flood-risk-assessment-for-planning-applications#contact-the-environment-agency">contact the Environment Agency</a>.</p>
-        </br>
-        
-      <h2 class="govuk-heading-m">
-        Other ways to get this information
-      </h2>
-
-      <p>
-        For help getting flood risk information, contact the Environment Agency.
-      </p>
-</br>
-      <p>
-        Environment Agency
-        <br>
-        Telephone: 03708 506 506
-        <br>
-        Monday to Friday, 8am to 6pm
-        <br>
-        <a href="https://www.gov.uk/call-charges">Find out about call charges</a>
-      </p>
+      <aside class="app-related-navigation" role="complementary" style="border-top: 2px solid #1d70b8; padding-top: 10px; margin-top: 30px;">
+        <nav role="navigation" aria-labelledby="related-nav-topics">
+          <h2 id="related-nav-topics" class="govuk-heading-s govuk-!-margin-bottom-3">
+            Explore the topic
+          </h2>
+          <ul class="govuk-list govuk-!-font-size-16">
+            <li>
+              <a href="https://www.gov.uk/browse/housing-local-services/planning-permission-regulations-information" class="govuk-link">Planning permission and building regulations</a>
+            </li>
+          </ul>
+        </nav>
+      </aside>
     </div>
+
   </div>
 
 {% endblock %}
