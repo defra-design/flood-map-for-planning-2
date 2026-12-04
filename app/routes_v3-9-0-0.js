@@ -74,7 +74,8 @@ router.get('/product-one', (req, res) => res.redirect('/v3-9-0-0/product1'))
 const p1Variations = {
   'existing-map-features': 'product1-3',
   main: 'product1-3', // earlier link, kept so it still works
-  'solid-colours': 'product1-5'
+  'solid-colours': 'product1-5',
+  'improved-maps': 'product1-6'
 }
 // Site boundary shown on the Product 1 mock-up maps (British National Grid), next to Wheelwrights and Mount Road
 const p1Polygon = '[[443564.0,161397.81],[443568.1,161393.01],[443565.74,161385.65],[443590.32,161361.76],[443582.68,161353.08],[443559.07,161385.17],[443560.11,161393.01],[443564.0,161397.81]]'

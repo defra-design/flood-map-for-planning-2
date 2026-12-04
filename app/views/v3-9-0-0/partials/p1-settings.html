@@ -27,6 +27,8 @@
       <input class="govuk-input govuk-input--width-20" id="p1-reference" name="reference" type="text" maxlength="25" aria-describedby="p1-reference-hint">
     </div>
 
+    {# product1-6 sets hideScale: its maps have scale bars and a fixed print scale instead #}
+    {% if not hideScale %}
     <div class="govuk-form-group">
       <label class="govuk-label govuk-label--s" for="p1-scale">Scale of the flood zone maps</label>
       <select class="govuk-select" id="p1-scale" name="scale">
@@ -36,6 +38,7 @@
         <option value="1:50,000">1:50,000</option>
       </select>
     </div>
+    {% endif %}
 
     <div class="govuk-form-group">
       <fieldset class="govuk-fieldset" aria-describedby="p1-include-hint">

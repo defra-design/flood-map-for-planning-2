@@ -16,7 +16,7 @@
     <span class="govuk-caption-l">v3.9.0.0</span>
     <h1 class="govuk-heading-xl">Product 1 variations</h1>
     <p class="govuk-body-l">
-      There are two versions of the Product 1 page to test with users. This guide explains how to send a participant
+      There are three versions of the Product 1 page to test with users. This guide explains how to send a participant
       to each one, what the prototypes can and cannot do, and what each version is designed to test.
     </p>
 
@@ -38,6 +38,10 @@
         <tr class="govuk-table__row">
           <th scope="row" class="govuk-table__header">Solid colours with map details on top</th>
           <td class="govuk-table__cell p1-url"><a class="govuk-link" href="https://flood-map-for-planning-proto.herokuapp.com/v3-9-0-0/p1/solid-colours">https://flood-map-for-planning-proto.herokuapp.com/v3-9-0-0/p1/solid-colours</a></td>
+        </tr>
+        <tr class="govuk-table__row">
+          <th scope="row" class="govuk-table__header">Improved maps: close-ups and higher contrast</th>
+          <td class="govuk-table__cell p1-url"><a class="govuk-link" href="https://flood-map-for-planning-proto.herokuapp.com/v3-9-0-0/p1/improved-maps">https://flood-map-for-planning-proto.herokuapp.com/v3-9-0-0/p1/improved-maps</a></td>
         </tr>
       </tbody>
     </table>
@@ -105,6 +109,26 @@
     <div class="govuk-inset-text">
       This has been discussed but is not yet planned. It would need to be investigated as a new feature, as it changes
       how the map layers are drawn.
+    </div>
+
+    <h3 class="govuk-heading-m">Improved maps: close-ups and higher contrast</h3>
+    <p class="govuk-body">
+      Builds on the solid colours variation, with changes to make the maps easier to read and to meet contrast
+      guidelines (3:1 between map colours that users need to tell apart).
+    </p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>Each dataset has a close-up of the site and a map of the surrounding area, with the same extents throughout so maps can be compared</li>
+      <li>Each section starts with the answer for the site in words, before the maps</li>
+      <li>New flood zone colours with enough contrast to tell them apart, and stripes on flood zone 3 so they can be told apart without colour</li>
+      <li>The site boundary has a white outline so it shows over every flood colour, and is labelled "Your site"</li>
+      <li>Flood zones with climate change show only the extra area, with orange stripes and an outline</li>
+      <li>Surface water uses 2 depth bands instead of 7, with a table of results for the site</li>
+      <li>Maps are twice the resolution, with a scale bar and north arrow. A ratio scale is only given for print, where it is true</li>
+      <li>A link to view the area on the interactive map</li>
+    </ul>
+    <div class="govuk-inset-text">
+      The maps were made from the current flood map data. The surface water results differ from the other variations,
+      which used older map images: in the current data, surface water reaches the edge of the site but almost none is inside it.
     </div>
 
     <h2 class="govuk-heading-l">Limitations of the prototypes</h2>
